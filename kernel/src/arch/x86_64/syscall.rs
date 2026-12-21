@@ -1019,7 +1019,7 @@ fn sc_fdatasync(a1: u64, _a2: u64, _a3: u64, _a4: u64, _a5: u64) -> u64 { 0 } //
 fn sc_truncate(a1: u64, a2: u64, _a3: u64, _a4: u64, _a5: u64) -> u64 { sys_truncate(a1, a2) }
 fn sc_ftruncate(a1: u64, a2: u64, _a3: u64, _a4: u64, _a5: u64) -> u64 { sys_ftruncate(a1 as u32, a2) }
 fn sc_utimensat(a1: u64, a2: u64, a3: u64, a4: u64, _a5: u64) -> u64 { sys_utimensat(a1, a2, a3, a4) }
-fn sc_sysinfo(a1: u64, _a2: u64, _a3: u64, _a4: u64, _a5: u64) -> u64 { sys_sysinfo(a1) }
+fn sc_linux_sysinfo(a1: u64, _a2: u64, _a3: u64, _a4: u64, _a5: u64) -> u64 { sys_linux_sysinfo(a1) }
 fn sc_statfs(a1: u64, a2: u64, _a3: u64, _a4: u64, _a5: u64) -> u64 { sys_statfs(a1, a2) }
 fn sc_fstatfs(a1: u64, a2: u64, _a3: u64, _a4: u64, _a5: u64) -> u64 { sys_fstatfs(a1 as u32, a2) }
 fn sc_faccessat(_a1: u64, a2: u64, a3: u64, _a4: u64, _a5: u64) -> u64 { sys_stub_access(a2, a3) }
@@ -1159,7 +1159,7 @@ static SYSCALL_TABLE: [Option<SyscallFn>; SYSCALL_TABLE_LEN] = {
     t[95]  = Some(sc_umask);          // umask
     t[96]  = Some(sc_gettimeofday);
     t[97]  = Some(sc_getrlimit);
-    t[99]  = Some(sc_sysinfo);        // sysinfo (real memory/uptime stats)
+    t[99]  = Some(sc_linux_sysinfo);        // sysinfo (real memory/uptime stats)
     t[100] = Some(sc_zero);          // times
     t[101] = Some(sc_zero);          // ptrace
     t[102] = Some(sc_getuid);
@@ -8092,7 +8092,7 @@ fn sys_unlink(path_addr: u64) -> u64 {
 
 /// sysinfo(info) — Returns real system information.
 /// struct sysinfo is 112 bytes on x86_64.
-fn sys_sysinfo(buf_addr: u64) -> u64 {
+fn sys_linux_sysinfo(buf_addr: u64) -> u64 {
     if !validate_user_ptr(buf_addr, 112) { return EFAULT; }
 
     let mut buf = [0u8; 112];
