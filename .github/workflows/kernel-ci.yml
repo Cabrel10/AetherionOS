@@ -39,6 +39,9 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-cargo-check-
 
+      - name: Provide bundled userspace agent for Limine
+        run: install -Dm755 userspace/agent_autonomous.elf bin_cache/agent_autonomous
+
       - name: Cargo check (library — no features)
         run: set -o pipefail; cargo check --lib 2>&1 | tee check_output_base.txt
 
@@ -179,6 +182,7 @@ jobs:
           sys.stdout.buffer.write(bytes(elf))
           " > /tmp/stub.elf
 
+          install -Dm755 userspace/agent_autonomous.elf bin_cache/agent_autonomous
           # Create all needed bin_cache stubs
           mkdir -p bin_cache
           for f in agent_ai_native agent_gguf agent_net agent_input agent_gui_test \
