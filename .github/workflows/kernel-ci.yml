@@ -2,7 +2,7 @@ name: AetherionOS Kernel CI
 
 on:
   push:
-    branches: [ genspark_ai_developer, main ]
+    branches: [ genspark_ai_developer, main, 'ci/**' ]
   pull_request:
     branches: [ main ]
 
@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Install Rust nightly
         uses: dtolnay/rust-toolchain@nightly
@@ -29,7 +29,7 @@ jobs:
           components: rust-src, llvm-tools-preview
 
       - name: Cache cargo registry
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: |
             ~/.cargo/registry
@@ -78,7 +78,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Add swap space (prevent OOM)
         run: |
@@ -96,7 +96,7 @@ jobs:
           components: rust-src, llvm-tools-preview
 
       - name: Cache cargo registry
-        uses: actions/cache@v4
+        uses: actions/cache@v5
         with:
           path: |
             ~/.cargo/registry
@@ -626,7 +626,7 @@ jobs:
 
       - name: Upload QEMU logs
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v6
         with:
           name: qemu-logs
           path: /tmp/qemu-*.log
@@ -640,7 +640,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Audit critical syscalls
         run: |
@@ -683,7 +683,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v6
 
       - name: Verify ext2 interpreter loading
         run: |
