@@ -7,7 +7,7 @@ on:
     branches: [ main ]
 
 env:
-  CARGO_TERM_COLOR: always
+  CARGO_TERM_COLOR: never
   RUSTFLAGS: "-C opt-level=2"
   CARGO_HOME: /home/runner/.cargo
   CARGO_INCREMENTAL: 0
@@ -40,7 +40,7 @@ jobs:
             ${{ runner.os }}-cargo-check-
 
       - name: Cargo check (library — no features)
-        run: cargo check --lib 2>&1 | tee check_output_base.txt
+        run: set -o pipefail; cargo check --lib 2>&1 | tee check_output_base.txt
 
       - name: Cargo check (library — with limine feature)
         run: |
@@ -216,7 +216,7 @@ jobs:
             cargo build -p aetherion-kernel \
             --target x86_64-unknown-none \
             --features limine \
-            --release 2>&1 | tail -30
+            --release
           # Verify the kernel is ET_EXEC, not ET_DYN
           file target/x86_64-unknown-none/release/aetherion-kernel
           ls -lh target/x86_64-unknown-none/release/aetherion-kernel
